@@ -1,0 +1,13 @@
+:root {
+  --color-primary: #176b58;
+  --color-primary-contrast: #ffffff;
+  --color-bg: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-text: #182722;
+  --color-muted: #73817b;
+  --color-border: #e5ece8;
+  --color-accent: #d9a94b;
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 16px;
+}

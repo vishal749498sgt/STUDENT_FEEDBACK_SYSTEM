@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Campus Voice — Student Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+  <header class="site-header">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+      <a href="/" class="brand" aria-label="Campus Voice home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18.5V7.8c0-.5.3-.9.8-1.1l6.7-2.5c.3-.1.7-.1 1 0l6.7 2.5c.5.2.8.6.8 1.1v10.7M8 10h8M8 13.5h8M8 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></span>
+        <span><strong>Campus Voice</strong><small>STUDENT EXPERIENCE</small></span>
+      </a>
+      <nav class="role-nav" aria-label="Portal navigation">
+        <button id="studentNav" class="nav-pill active" type="button">Student portal</button>
+        <button id="adminNav" class="nav-pill" type="button">Admin dashboard <span class="nav-lock" aria-hidden="true">↗</span></button>
+      </nav>
+      <div class="header-right"><span class="semester-tag"><span class="live-dot"></span> Spring semester</span><button id="logoutBtn" class="text-button hidden" type="button">Log out</button></div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-5 pb-16 pt-8 lg:px-8 lg:pt-12">
+    <section id="studentView">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR VOICE SHAPES YOUR EDUCATION</div>
+          <h1>Help us make<br><span>learning better.</span></h1>
+          <p class="hero-lead">Share honest feedback about your courses and instructors. Your perspective helps our campus grow, one thoughtful response at a time.</p>
+          <div class="trust-row"><span class="trust-icon">✦</span><span>Thoughtful feedback. Meaningful change.</span><span class="trust-separator">·</span><span>About 3 minutes</span></div>
+        </div>
+        <aside class="hero-aside">
+          <div class="aside-icon"><svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.5 5 6v5.1c0 4.4 2.9 7.5 7 9.4 4.1-1.9 7-5 7-9.4V6l-7-2.5Z" stroke="currentColor" stroke-width="1.7" />
+              <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg></div>
+          <div><strong>Your feedback is valued</strong>
+            <p>Responses are reviewed by the academic team and handled with care.</p>
+          </div>
+          <span class="aside-arrow">↗</span>
+        </aside>
+      </div>
+
+      <div class="portal-layout">
+        <form id="feedbackForm" class="panel feedback-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker">FEEDBACK FORM <span>01 / 03</span></div>
+              <h2>Tell us about your experience</h2>
+            </div>
+            <span class="required-note"><i></i> Required fields</span>
+          </div>
+          <div id="successMessage" class="success-message hidden" role="status"><span class="success-check">✓</span>
+            <div><strong>Thank you for sharing your feedback!</strong>
+              <p>Your response has been recorded and will help improve the learning experience.</p>
+            </div><button id="dismissSuccess" type="button" aria-label="Dismiss">×</button>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title"><span class="number-badge">1</span>
+              <div>
+                <h3>About you</h3>
+                <p>Your details help us understand the student experience.</p>
+              </div>
+            </div>
+            <label class="anonymous-toggle"><input id="anonymousCheck" type="checkbox"><span class="toggle-ui"></span><span><b>Submit anonymously</b><small>Your name and ID won't be attached to this response.</small></span></label>
+            <div class="form-grid two-col">
+              <label class="field" id="nameField"><span>Full name <em>*</em></span><input id="studentName" name="studentName" placeholder="e.g. Jordan Lee" autocomplete="name" required></label>
+              <label class="field" id="rollField"><span>Roll number / student ID <em>*</em></span><input id="rollNumber" name="rollNumber" placeholder="e.g. CS-2048" required></label>
+              <label class="field"><span>Department <em>*</em></span><select id="department" required>
+                  <option value="">Select department</option>
+                  <option>Computer Science</option>
+                  <option>Business &amp; Management</option>
+                  <option>Arts &amp; Humanities</option>
+                  <option>Engineering</option>
+                  <option>Natural Sciences</option>
+                  <option>Other</option>
+                </select></label>
+              <label class="field"><span>Semester <em>*</em></span><select id="semester" required>
+                  <option value="">Select semester</option>
+                  <option>Semester 1</option>
+                  <option>Semester 2</option>
+                  <option>Semester 3</option>
+                  <option>Semester 4</option>
+                  <option>Semester 5</option>
+                  <option>Semester 6</option>
+                  <option>Semester 7</option>
+                  <option>Semester 8</option>
+                </select></label>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title"><span class="number-badge">2</span>
+              <div>
+                <h3>Choose your course</h3>
+                <p>Select the course and instructor you'd like to review.</p>
+              </div>
+            </div>
+            <div class="form-grid two-col">
+              <label class="field"><span>Course / subject <em>*</em></span><select id="courseSelect" required>
+                  <option value="">Choose a course</option>
+                </select></label>
+              <label class="field"><span>Faculty / instructor <em>*</em></span><select id="facultySelect" required>
+                  <option value="">Choose an instructor</option>
+                </select></label>
+            </div>
+          </div>
+          <div class="form-section rating-section">
+            <div class="form-section-title"><span class="number-badge">3</span>
+              <div>
+                <h3>Rate your experience</h3>
+                <p>Choose a rating from 1 (needs improvement) to 5 (excellent).</p>
+              </div>
+            </div>
+            <div class="rating-legend"><span>NEEDS IMPROVEMENT</span>
+              <div><i></i><i></i><i></i><i></i><i></i></div><span>EXCELLENT</span>
+            </div>
+            <div id="ratingGroups" class="rating-groups"></div>
+          </div>
+          <div class="form-section comments-section">
+            <div class="form-section-title"><span class="number-badge">4</span>
+              <div>
+                <h3>Anything else?</h3>
+                <p>Share a suggestion or detail that could make a difference.</p>
+              </div>
+            </div>
+            <label class="field"><span>Comments <small>(optional)</small></span><textarea id="comments" rows="4" maxlength="800" placeholder="What worked well? What could be even better?"></textarea><span class="char-count"><span id="charCount">0</span> / 800</span></label>
+          </div>
+          <div class="submit-row">
+            <p><span class="privacy-icon">⌑</span> Your feedback is stored securely on this device.</p><button class="primary-button" type="submit">Submit feedback <span>→</span></button>
+          </div>
+        </form>
+        <aside class="side-column">
+          <div class="side-card why-card">
+            <div class="side-label">WHY IT MATTERS</div>
+            <h3>Better feedback.<br>Better learning.</h3>
+            <p>Thoughtful student input helps instructors refine their approach and keeps courses relevant for everyone.</p>
+            <div class="impact-stats">
+              <div><strong>01</strong><span>Be honest</span></div>
+              <div><strong>02</strong><span>Be constructive</span></div>
+              <div><strong>03</strong><span>Make an impact</span></div>
+            </div>
+          </div>
+          <div class="side-card scale-card">
+            <div class="side-label">RATING GUIDE</div>
+            <h3>How to rate</h3>
+            <div class="guide-list">
+              <div><span class="guide-stars">★★★★★</span><span><b>Excellent</b><small>Consistently exceeds expectations</small></span></div>
+              <div><span class="guide-stars">★★★★<i>★</i></span><span><b>Very good</b><small>Strong learning experience</small></span></div>
+              <div><span class="guide-stars">★★★<i>★★</i></span><span><b>Good</b><small>Meets expectations</small></span></div>
+              <div><span class="guide-stars">★★<i>★★★</i></span><span><b>Fair</b><small>Room for improvement</small></span></div>
+              <div><span class="guide-stars">★<i>★★★★</i></span><span><b>Needs work</b><small>Significant improvements needed</small></span></div>
+            </div>
+          </div>
+          <div class="quote-card"><span class="quote-mark">“</span>
+            <p>Every great classroom starts with a conversation.</p><span>THE CAMPUS VOICE TEAM</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="admin-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> ACADEMIC INSIGHTS</div>
+          <h1>Feedback overview</h1>
+          <p>Understand what's working and where your campus can do better.</p>
+        </div>
+        <div class="admin-actions"><span class="admin-status"><i></i> Admin workspace</span><button class="outline-button" id="exportBtn" type="button"><span>↓</span> Export report</button></div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card">
+          <div class="metric-top"><span>Total submissions</span><span class="metric-icon green">▤</span></div><strong id="totalMetric">0</strong><small>Feedback responses received</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Average rating</span><span class="metric-icon gold">★</span></div><strong><span id="averageMetric">0.0</span><em> / 5</em></strong><small>Across all rating categories</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Courses reviewed</span><span class="metric-icon blue">◫</span></div><strong id="courseMetric">0</strong><small>Unique courses with feedback</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Faculty reviewed</span><span class="metric-icon purple">♧</span></div><strong id="facultyMetric">0</strong><small>Instructors with feedback</small>
+        </article>
+      </div>
+      <div class="charts-grid">
+        <article class="dashboard-card chart-card">
+          <div class="card-heading">
+            <div><span class="section-kicker">PERFORMANCE</span>
+              <h2>Average rating by faculty</h2>
+            </div><span class="chart-caption">Out of 5.0</span>
+          </div>
+          <div class="chart-wrap"><canvas id="facultyChart" aria-label="Average rating by faculty chart"></canvas></div>
+        </article>
+        <article class="dashboard-card chart-card">
+          <div class="card-heading">
+            <div><span class="section-kicker">DISTRIBUTION</span>
+              <h2>Rating breakdown</h2>
+            </div><span class="chart-caption">All categories</span>
+          </div>
+          <div class="chart-wrap"><canvas id="distributionChart" aria-label="Rating distribution chart"></canvas></div>
+        </article>
+      </div>
+      <div class="dashboard-card table-card">
+        <div class="table-title-row">
+          <div><span class="section-kicker">RESPONSE LIBRARY</span>
+            <h2>Student feedback</h2>
+          </div><span class="results-count" id="resultCount">0 responses</span>
+        </div>
+        <div class="filter-row"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search feedback…" aria-label="Search feedback"></label><select id="filterCourse" aria-label="Filter by course">
+            <option value="">All courses</option>
+          </select><select id="filterFaculty" aria-label="Filter by faculty">
+            <option value="">All faculty</option>
+          </select><select id="filterRating" aria-label="Filter by rating">
+            <option value="">Any rating</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>STUDENT</th>
+                <th>COURSE &amp; FACULTY</th>
+                <th>RATING</th>
+                <th>COMMENTS</th>
+                <th>SUBMITTED</th>
+                <th><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="feedbackTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state hidden"><span>◌</span><strong>No feedback found</strong>
+            <p>Try adjusting your search or filters.</p>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-card management-card">
+        <div class="table-title-row">
+          <div><span class="section-kicker">KEEP THINGS CURRENT</span>
+            <h2>Courses &amp; faculty</h2>
+          </div><span class="management-note">Changes appear in the student form instantly</span>
+        </div>
+        <div class="management-grid">
+          <div class="manage-column">
+            <div class="manage-header">
+              <h3>Courses</h3><span id="courseCount" class="count-badge">0</span>
+            </div>
+            <form id="courseAddForm" class="add-row"><input id="newCourse" placeholder="Add a course name" aria-label="New course name" required maxlength="80"><button aria-label="Add course" type="submit">+</button></form>
+            <ul id="courseList" class="manage-list"></ul>
+          </div>
+          <div class="manage-column">
+            <div class="manage-header">
+              <h3>Faculty</h3><span id="facultyCount" class="count-badge">0</span>
+            </div>
+            <form id="facultyAddForm" class="add-row"><input id="newFaculty" placeholder="Add a faculty name" aria-label="New faculty name" required maxlength="80"><button aria-label="Add faculty member" type="submit">+</button></form>
+            <ul id="facultyList" class="manage-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-6 sm:flex-row lg:px-8"><span>© 2025 Campus Voice <span class="footer-dot">·</span> A better campus starts by listening.</span><span>Made for learning, built on trust.</span></div>
+  </footer>
+
+  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-modal"><button id="closeLogin" class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="login-symbol">⌘</div>
+      <div class="section-kicker">RESTRICTED ACCESS</div>
+      <h2 id="loginTitle">Welcome back</h2>
+      <p>Sign in to view campus feedback and insights.</p>
+      <form id="loginForm"><label class="field"><span>Email address</span><input id="adminEmail" type="email" value="admin@school.com" autocomplete="username" required></label><label class="field"><span>Password</span><input id="adminPassword" type="password" value="admin123" autocomplete="current-password" required></label>
+        <p id="loginError" class="login-error hidden">Those details don't match. Please try again.</p><button class="primary-button login-submit" type="submit">Sign in to dashboard <span>→</span></button>
+      </form>
+      <div class="demo-credentials"><strong>Demo access</strong><span>admin@school.com</span><span>admin123</span></div>
+      <div class="local-note">Demo dashboard access for this feedback portal.</div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+
+</html>
